@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নামাজের সময়সূচী | Prayer Times BD</title>
+  <meta name="description" content="বাংলাদেশের প্রতিটি প্রান্তের নামাজের সময়সূচী। ৬৪ জেলার নির্ভুল নামাজের সময়, লাইভ ঘড়ি, কাউন্টডাউন, মাসিক ক্যালেন্ডার ও কিবলা কম্পাস।" />
+
+  <!-- Google Fonts: Hind Siliguri (Bangla), Amiri (Arabic), Poppins (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Pattern Overlay -->
+  <div class="islamic-pattern-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            <path d="M16 4l.5 1.5L18 6l-1.5.5L16 8l-.5-1.5L14 6l1.5-.5L16 4z" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 data-bn="নামাজের সময়সূচী" data-en="Prayer Times BD">নামাজের সময়সূচী</h1>
+          <p data-bn="বাংলাদেশের প্রতিটি প্রান্তের নামাজের সময়সূচী।" data-en="Accurate Prayer Times for Every Corner of Bangladesh.">বাংলাদেশের প্রতিটি প্রান্তের নামাজের সময়সূচী।</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="langToggle" class="icon-btn" type="button" title="ভাষা পরিবর্তন করুন">
+          <span class="lang-badge">EN</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="থিম পরিবর্তন করুন" title="ডার্ক/লাইট মোড">
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- Hero Section: Live Clock, Dates, Countdown -->
+    <section class="hero-card">
+      <div class="hero-mosque-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="location-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span id="activeLocationText">ঢাকা (Dhaka)</span>
+          <span class="coords-tag" id="activeCoordsText">23.8103° N, 90.4125° E</span>
+        </div>
+
+        <div class="clock-wrapper">
+          <div id="liveClock" class="live-clock">00:00:00</div>
+          <div id="liveAmPm" class="clock-ampm">AM</div>
+        </div>
+
+        <div class="dates-row">
+          <span id="gregorianDate">লোড হচ্ছে...</span>
+          <span class="date-dot">•</span>
+          <span id="hijriDate" class="hijri-text">হিজরি তারিখ লোড হচ্ছে...</span>
+        </div>
+
+        <div class="next-prayer-banner" id="nextPrayerBanner">
+          <div class="np-label" data-bn="পরবর্তী নামাজ:" data-en="Next Prayer:">পরবর্তী নামাজ:</div>
+          <div class="np-name" id="nextPrayerName">--</div>
+          <div class="np-countdown-box">
+            <span data-bn="বাকি আছে:" data-en="Remaining:">বাকি আছে:</span>
+            <strong id="countdownTimer">--:--:--</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status / Error Message Banner -->
+    <div id="statusBanner" class="status-banner hidden" role="alert">
+      <span id="statusMessage"></span>
+      <button id="retryApiBtn" class="btn-retry hidden" type="button" data-bn="আবার চেষ্টা করুন" data-en="Retry">আবার চেষ্টা করুন</button>
+    </div>
+
+    <!-- Location Selector Panel -->
+    <section class="panel-card location-panel">
+      <div class="panel-header">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+          <span data-bn="আপনার এলাকা নির্বাচন করুন (৬৪ জেলা)" data-en="Select Your Location (64 Districts)">আপনার এলাকা নির্বাচন করুন (৬৪ জেলা)</span>
+        </h2>
+        <button id="gpsBtn" class="btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+            <circle cx="12" cy="12" r="5"/>
+          </svg>
+          <span data-bn="GPS লোকেশন" data-en="Use GPS">GPS লোকেশন</span>
+        </button>
+      </div>
+
+      <div class="location-controls">
+        <div class="form-group">
+          <label for="divisionSelect" data-bn="বিভাগ" data-en="Division">বিভাগ</label>
+          <select id="divisionSelect" class="form-control">
+            <option value="all">সকল বিভাগ (All Divisions)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="districtSelect" data-bn="জেলা" data-en="District">জেলা</label>
+          <select id="districtSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="districtSearch" data-bn="জেলা খুঁজুন" data-en="Search District">জেলা খুঁজুন</label>
+          <input id="districtSearch" type="text" class="form-control" placeholder="যেমন: ঢাকা, চট্টগ্রাম, সিলেট..." data-bn-placeholder="যেমন: ঢাকা, চট্টগ্রাম, সিলেট..." data-en-placeholder="e.g. Dhaka, Chattogram, Sylhet..." />
+        </div>
+      </div>
+
+      <div class="api-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span data-bn="তথ্যসূত্র: AlAdhan API (পদ্ধতি: ইউনিভার্সিটি অব ইসলামিক সায়েন্সেস, করাচি | আসর: হানাফি মাযহাব)। এটি ইসলামিক ফাউন্ডেশন বাংলাদেশের সাথে আনুষ্ঠানিকভাবে যাচাইকৃত নয়—সতর্কতার জন্য স্থানীয় মসজিদের সময়ের সাথে মিলিয়ে নিন।" data-en="Source: AlAdhan API (Method: University of Islamic Sciences, Karachi | Asr: Hanafi). Not officially verified by Islamic Foundation Bangladesh—please cross-check with your local mosque.">তথ্যসূত্র: AlAdhan API (পদ্ধতি: ইউনিভার্সিটি অব ইসলামিক সায়েন্সেস, করাচি | আসর: হানাফি মাযহাব)। এটি ইসলামিক ফাউন্ডেশন বাংলাদেশের সাথে আনুষ্ঠানিকভাবে যাচাইকৃত নয়—সতর্কতার জন্য স্থানীয় মসজিদের সময়ের সাথে মিলিয়ে নিন।</span>
+      </div>
+    </section>
+
+    <!-- Five Daily Prayer Times -->
+    <section class="prayers-section">
+      <div class="section-title-row">
+        <h2 data-bn="আজকের পাঁচ ওয়াক্ত নামাজের সময়" data-en="Today's Five Daily Prayers">আজকের পাঁচ ওয়াক্ত নামাজের সময়</h2>
+        <span id="prayerLoadingIndicator" class="loading-pill hidden" data-bn="লোড হচ্ছে..." data-en="Loading...">লোড হচ্ছে...</span>
+      </div>
+
+      <div class="prayer-grid" id="prayerGrid">
+        <!-- Populated dynamically by script.js -->
+      </div>
+
+      <!-- Sehri & Iftar Quick Info -->
+      <div class="sehri-iftar-grid">
+        <div class="si-card">
+          <div class="si-icon">🌙</div>
+          <div>
+            <div class="si-label" data-bn="সেহরির শেষ সময় (ফজরের আগে)" data-en="Sehri Ends (Before Fajr)">সেহরির শেষ সময় (ফজরের আগে)</div>
+            <div class="si-time" id="sehriTime">--:--</div>
+          </div>
+        </div>
+        <div class="si-card">
+          <div class="si-icon">🌅</div>
+          <div>
+            <div class="si-label" data-bn="ইফতারের সময় (মাগরিব)" data-en="Iftar Time (Maghrib)">ইফতারের সময় (মাগরিব)</div>
+            <div class="si-time" id="iftarTime">--:--</div>
+          </div>
+        </div>
+        <div class="si-card">
+          <div class="si-icon">☀️</div>
+          <div>
+            <div class="si-label" data-bn="সূর্যোদয়" data-en="Sunrise">সূর্যোদয়</div>
+            <div class="si-time" id="sunriseTime">--:--</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alarms & Notifications Panel -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span data-bn="নামাজের অ্যালার্ম ও নোটিফিকেশন" data-en="Prayer Alarms & Notifications">নামাজের অ্যালার্ম ও নোটিফিকেশন</span>
+        </h2>
+        <button id="enableNotifBtn" class="btn-secondary" type="button" data-bn="নোটিফিকেশন চালু করুন" data-en="Enable Notifications">নোটিফিকেশন চালু করুন</button>
+      </div>
+
+      <p id="notifStatusText" class="notif-status">নোটিফিকেশন স্ট্যাটাস: যাচাই করা হচ্ছে...</p>
+
+      <div class="alarm-toggles-grid" id="alarmTogglesGrid">
+        <!-- Generated by script.js -->
+      </div>
+
+      <div class="api-note warning-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span data-bn="গুরুত্বপূর্ণ তথ্য: সাধারণ ব্রাউজার ট্যাব সম্পূর্ণ বন্ধ থাকলে অ্যালার্ম বাজবে না। ট্যাব খোলা থাকলে ব্রাউজার নোটিফিকেশন কাজ করবে। ব্যাকগ্রাউন্ড নোটিফিকেশনের জন্য ভবিষ্যতে PWA ও Web Push সার্ভিস যুক্ত করা যাবে।" data-en="Note: Browser alarms only trigger while this tab is open. For closed-app background alerts, PWA & Web Push service is required.">গুরুত্বপূর্ণ তথ্য: সাধারণ ব্রাউজার ট্যাব সম্পূর্ণ বন্ধ থাকলে অ্যালার্ম বাজবে না। ট্যাব খোলা থাকলে ব্রাউজার নোটিফিকেশন কাজ করবে। ব্যাকগ্রাউন্ড নোটিফিকেশনের জন্য ভবিষ্যতে PWA ও Web Push সার্ভিস যুক্ত করা যাবে।</span>
+      </div>
+    </section>
+
+    <!-- Qibla Direction & Daily Reminder -->
+    <section class="two-col-grid">
+      <div class="panel-card qibla-card">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+          <span data-bn="কিবলার দিকনির্দেশনা" data-en="Qibla Direction">কিবলার দিকনির্দেশনা</span>
+        </h2>
+        <div class="compass-box">
+          <div class="compass-ring">
+            <span class="dir-n">N</span>
+            <span class="dir-e">E</span>
+            <span class="dir-s">S</span>
+            <span class="dir-w">W</span>
+            <div class="compass-needle" id="qiblaNeedle">
+              <div class="needle-tip"></div>
+            </div>
+            <div class="compass-center"></div>
+          </div>
+          <div class="qibla-info">
+            <div class="qibla-degree" id="qiblaDegree">--°</div>
+            <p id="qiblaDesc" data-bn="উত্তর দিক থেকে ঘড়ির কাঁটার দিকে কাবার কোণ।" data-en="Angle to Kaaba clockwise from North.">উত্তর দিক থেকে ঘড়ির কাঁটার দিকে কাবার কোণ।</p>
+            <button id="compassBtn" class="btn-secondary btn-sm" type="button" data-bn="ডিভাইস কম্পাস চালু করুন" data-en="Enable Device Compass">ডিভাইস কম্পাস চালু করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card reminder-card">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span data-bn="দৈনিক ইসলামিক স্মরণ" data-en="Daily Islamic Reminder">দৈনিক ইসলামিক স্মরণ</span>
+        </h2>
+        <div class="arabic-quote" id="dailyArabic">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا</div>
+        <p class="quote-translation" id="dailyTranslation">"নিশ্চয়ই নামাজ মুমিনদের ওপর নির্ধারিত সময়ে ফরজ।" (সূরা আন-নিসা: ১০৩)</p>
+        <button id="nextQuoteBtn" class="btn-secondary btn-sm" type="button" data-bn="পরবর্তী বাণী দেখুন" data-en="Next Reminder">পরবর্তী বাণী দেখুন</button>
+      </div>
+    </section>
+
+    <!-- Monthly Prayer Calendar -->
+    <section class="panel-card calendar-panel">
+      <div class="panel-header calendar-header">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span data-bn="মাসিক নামাজের ক্যালেন্ডার" data-en="Monthly Prayer Calendar">মাসিক নামাজের ক্যালেন্ডার</span>
+        </h2>
+
+        <div class="calendar-controls">
+          <select id="calMonthSelect" class="form-control control-sm"></select>
+          <select id="calYearSelect" class="form-control control-sm"></select>
+          <button id="loadCalendarBtn" class="btn-primary btn-sm" type="button" data-bn="দেখুন" data-en="Load">দেখুন</button>
+          <button id="printCalendarBtn" class="btn-secondary btn-sm" type="button" data-bn="প্রিন্ট / PDF" data-en="Print / PDF">প্রিন্ট / PDF</button>
+        </div>
+      </div>
+
+      <div id="calendarStatus" class="calendar-status"></div>
+
+      <div class="table-responsive">
+        <table class="calendar-table" id="calendarTable">
+          <thead>
+            <tr>
+              <th data-bn="তারিখ" data-en="Date">তারিখ</th>
+              <th data-bn="ফজর" data-en="Fajr">ফজর</th>
+              <th data-bn="যোহর" data-en="Dhuhr">যোহর</th>
+              <th data-bn="আসর" data-en="Asr">আসর</th>
+              <th data-bn="মাগরিব" data-en="Maghrib">মাগরিব</th>
+              <th data-bn="এশা" data-en="Isha">এশা</th>
+            </tr>
+          </thead>
+          <tbody id="calendarBody">
+            <tr>
+              <td colspan="6" class="table-empty" data-bn="ক্যালেন্ডার লোড হচ্ছে..." data-en="Loading calendar...">ক্যালেন্ডার লোড হচ্ছে...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p data-bn="© ২০২৬ নামাজের সময়সূচী (Prayer Times BD) | বাংলাদেশের জন্য তৈরি" data-en="© 2026 Prayer Times BD | Built for Bangladesh">© ২০২৬ নামাজের সময়সূচী (Prayer Times BD) | বাংলাদেশের জন্য তৈরি</p>
+    </div>
+  </footer>
+
+  <!-- Load 64 Districts Dataset First, Then Main Logic -->
+  <script src="districts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
